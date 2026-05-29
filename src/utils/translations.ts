@@ -26,6 +26,10 @@ export const TRANSLATIONS = {
     tabStegoDesc: 'Stego Payload Canvas',
     tabGhost: 'غرفة العمليات الشبحية 🚨',
     tabGhostDesc: 'Ghost Ops Sandbox',
+    tabKeyring: 'خزنة المفاتيح الشبحية 🔑',
+    tabKeyringDesc: 'Key Ring Vault',
+    tabCorporate: 'أنظمة الشركات المخصصة 🏢',
+    tabCorporateDesc: 'Enterprise Systems',
 
     // Text Cipher Tab
     textTitle: 'بوابة تشفير النصوص الحرة',
@@ -250,6 +254,10 @@ export const TRANSLATIONS = {
     tabStegoDesc: 'Stego Payload Canvas',
     tabGhost: 'Ghost Ops & Decoy Room 🚨',
     tabGhostDesc: 'Ghost Ops Sandbox',
+    tabKeyring: 'Key Vault Ring 🔑',
+    tabKeyringDesc: 'Your Keys Ledger',
+    tabCorporate: 'Bespoke Corporate 🏢',
+    tabCorporateDesc: 'Custom Systems Builder',
 
     // Text Cipher Tab
     textTitle: 'Free Text Cryptography Portal',

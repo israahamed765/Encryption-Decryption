@@ -6,6 +6,8 @@ import PasswordGenerator from './components/PasswordGenerator';
 import EducationTab from './components/EducationTab';
 import StegoTab from './components/StegoTab';
 import GhostTab from './components/GhostTab';
+import KeyRingDashboard from './components/KeyRingDashboard';
+import CorporateSolutions from './components/CorporateSolutions';
 import { TRANSLATIONS } from './utils/translations';
 import { motion, AnimatePresence } from 'motion/react';
 import CryptoJS from 'crypto-js';
@@ -26,7 +28,11 @@ import {
   Check,
   Lock as LockIcon,
   Timer,
-  AlertTriangle
+  AlertTriangle,
+  Building,
+  LockKeyhole,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export default function App() {
@@ -132,6 +138,10 @@ export default function App() {
         return <GhostTab lang={lang} />;
       case 'education':
         return <EducationTab lang={lang} />;
+      case 'keyring':
+        return <KeyRingDashboard lang={lang} />;
+      case 'corporate':
+        return <CorporateSolutions lang={lang} />;
       default:
         return <TextCipher lang={lang} />;
     }
@@ -164,7 +174,7 @@ export default function App() {
 
   return (
     <div 
-      className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between font-sans selection:bg-emerald-500/30 selection:text-emerald-250 relative"
+      className="min-h-screen bg-[#050811] text-slate-100 flex flex-col justify-between font-sans selection:bg-emerald-500/30 selection:text-emerald-250 relative dark"
       style={{ direction: lang === 'ar' ? 'rtl' : 'ltr' }}
     >
       
@@ -421,6 +431,34 @@ export default function App() {
             <BookOpen className={`w-4.5 h-4.5 ${activeTab === 'education' ? 'text-amber-400' : 'text-slate-500'}`} />
             <span>{t.tabEducation}</span>
             <span className="text-[9px] opacity-60 font-normal">{t.tabEducationDesc}</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('keyring')}
+            id="tab_trigger_keyring"
+            className={`flex-1 min-w-[145px] py-4 px-4 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1.5 cursor-pointer ${
+              activeTab === 'keyring'
+                ? 'bg-teal-500/10 text-teal-400 border border-teal-500/10 shadow-lg shadow-teal-500/5'
+                : 'text-slate-400 hover:text-slate-300 hover:bg-slate-900/45'
+            }`}
+          >
+            <LockKeyhole className={`w-4.5 h-4.5 ${activeTab === 'keyring' ? 'text-teal-400' : 'text-slate-500'}`} />
+            <span>{t.tabKeyring}</span>
+            <span className="text-[9px] opacity-60 font-normal">{t.tabKeyringDesc}</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('corporate')}
+            id="tab_trigger_corporate"
+            className={`flex-1 min-w-[145px] py-4 px-4 rounded-xl text-xs font-bold transition-all duration-300 flex flex-col items-center gap-1.5 cursor-pointer ${
+              activeTab === 'corporate'
+                ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/10 shadow-lg shadow-indigo-500/5'
+                : 'text-slate-400 hover:text-slate-300 hover:bg-slate-900/45'
+            }`}
+          >
+            <Building className={`w-4.5 h-4.5 ${activeTab === 'corporate' ? 'text-indigo-400' : 'text-slate-500'}`} />
+            <span>{t.tabCorporate}</span>
+            <span className="text-[9px] opacity-60 font-normal">{t.tabCorporateDesc}</span>
           </button>
 
         </div>

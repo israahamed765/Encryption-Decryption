@@ -126,7 +126,6 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
 
   // Convert the generated password immediately to its Hash form
   const handleHashConvert = (type: 'sha' | 'md5') => {
-    if (!password || password.startsWith('⚠️')) return;
     setHashSelected(type);
     if (type === 'sha') {
       setHashOutput(computeHashSHA256(password));
@@ -136,7 +135,7 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
   };
 
   return (
-    <div id="password_generator_workspace" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div id="password_generator_workspace" className="grid grid-cols-1 lg:grid-cols-12 gap-6" style={{ direction: lang === 'ar' ? 'rtl' : 'ltr' }}>
       
       {/* Settings Grid Panel (Col-7) */}
       <div className="lg:col-span-7 space-y-5">
@@ -146,8 +145,8 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
             <Key className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-100">مولد كلمات المرور المنيعة</h2>
-            <p className="text-xs text-slate-400 mt-0.5">توليد عشوائي غامض ومقاوم لهجمات التخمين الشرسة</p>
+            <h2 className="text-lg font-bold text-slate-100">{t.passTitle}</h2>
+            <p className="text-xs text-slate-400 mt-0.5">{t.passSubtitle}</p>
           </div>
         </div>
 
@@ -156,10 +155,10 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
           
           {/* Length Slider Controls */}
           <div className="space-y-2">
-            <div className="flex justify-between items-center text-xs">
-              <span className="font-semibold text-slate-300">طول كلمة المرور المعتمدة:</span>
-              <span className="text-sm font-bold font-mono text-cyan-450 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/10">
-                {length} حرف
+            <div className={`flex justify-between items-center text-xs ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
+              <span className="font-semibold text-slate-300">{t.passLengthLabel}</span>
+              <span className="text-sm font-bold font-mono text-cyan-455 bg-cyan-500/10 px-2.5 py-0.5 rounded border border-cyan-500/10">
+                {length} {lang === 'ar' ? 'حرف' : 'chars'}
               </span>
             </div>
             
@@ -171,69 +170,69 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
               onChange={(e) => setLength(parseInt(e.target.value))}
               className="w-full h-1 bg-slate-905 rounded-lg appearance-none cursor-pointer accent-cyan-400"
             />
-            <div className="flex justify-between text-[10px] text-slate-550 font-mono">
-              <span>8 أحرف (الحد الأدنى للسلامة)</span>
-              <span>32 حرف (أقصى حماية)</span>
+            <div className={`flex justify-between text-[10px] text-slate-550 font-mono ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
+              <span>{t.passMinSafety}</span>
+              <span>{t.passMaxSafety}</span>
             </div>
           </div>
 
           {/* Config checkboxes */}
           <div className="space-y-3 pt-2">
-            <label className="text-xs font-semibold text-slate-400 block pb-1 border-b border-slate-900">
-              تخصيص بنية الحروف والرموز المسحوبة:
+            <label className={`text-xs font-semibold text-slate-400 block pb-1 border-b border-slate-900 ${lang === 'ar' ? 'text-right' : 'text-left'}`}>
+              {t.passStructureTitle}
             </label>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               
-              <label className="flex items-center gap-3 cursor-pointer group text-slate-350 select-none">
+              <label className={`flex items-center gap-3 cursor-pointer group text-slate-350 select-none ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse text-left'}`}>
                 <input
                   type="checkbox"
                   checked={includeUpper}
                   onChange={(e) => setIncludeUpper(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-800 text-cyan-500 bg-slate-950 focus:ring-slate-700"
+                  className="w-4 h-4 rounded border-slate-800 text-cyan-500 bg-slate-950 focus:ring-slate-700 mt-0.5"
                 />
                 <div className="text-xs">
-                  <span className="font-bold text-slate-200 block">حروف إنجليزية كبيرة (A-Z)</span>
-                  <span className="text-[10px] text-slate-500">تمكن تشعب المفاتيح الحركية</span>
+                  <span className="font-bold text-slate-200 block">{t.passUpper}</span>
+                  <span className="text-[10px] text-slate-500">{t.passUpperDesc}</span>
                 </div>
               </label>
 
-              <label className="flex items-center gap-3 cursor-pointer group text-slate-350 select-none">
+              <label className={`flex items-center gap-3 cursor-pointer group text-slate-350 select-none ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse text-left'}`}>
                 <input
                   type="checkbox"
                   checked={includeLower}
                   onChange={(e) => setIncludeLower(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-800 text-cyan-500 bg-slate-950 focus:ring-slate-700"
+                  className="w-4 h-4 rounded border-slate-800 text-cyan-500 bg-slate-950 focus:ring-slate-700 mt-0.5"
                 />
                 <div className="text-xs">
-                  <span className="font-bold text-slate-200 block">حروف إنجليزية صغيرة (a-z)</span>
-                  <span className="text-[10px] text-slate-500">الجذع الاسترشادي للكلمات</span>
+                  <span className="font-bold text-slate-200 block">{t.passLower}</span>
+                  <span className="text-[10px] text-slate-500">{t.passLowerDesc}</span>
                 </div>
               </label>
 
-              <label className="flex items-center gap-3 cursor-pointer group text-slate-350 select-none">
+              <label className={`flex items-center gap-3 cursor-pointer group text-slate-350 select-none ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse text-left'}`}>
                 <input
                   type="checkbox"
                   checked={includeNumbers}
                   onChange={(e) => setIncludeNumbers(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-800 text-cyan-500 bg-slate-950 focus:ring-slate-700"
+                  className="w-4 h-4 rounded border-slate-800 text-cyan-500 bg-slate-950 focus:ring-slate-700 mt-0.5"
                 />
                 <div className="text-xs">
-                  <span className="font-bold text-slate-200 block">الأرقام العددية (0-9)</span>
-                  <span className="text-[10px] text-slate-500">تزيد صعوبة تخمين القوالب الإحصائية</span>
+                  <span className="font-bold text-slate-200 block">{t.passNumbers}</span>
+                  <span className="text-[10px] text-slate-500">{t.passNumbersDesc}</span>
                 </div>
               </label>
 
-              <label className="flex items-center gap-3 cursor-pointer group text-slate-350 select-none">
+              <label className={`flex items-center gap-3 cursor-pointer group text-slate-350 select-none ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse text-left'}`}>
                 <input
                   type="checkbox"
                   checked={includeSymbols}
                   onChange={(e) => setIncludeSymbols(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-800 text-cyan-500 bg-slate-950 focus:ring-slate-700"
+                  className="w-4 h-4 rounded border-slate-800 text-cyan-500 bg-slate-950 focus:ring-slate-700 mt-0.5"
                 />
                 <div className="text-xs">
-                  <span className="font-bold text-slate-200 block">الرموز الخاصة (!@#$...)</span>
-                  <span className="text-[10px] text-slate-500">تقضي على هجمات جداول قوس قزح</span>
+                  <span className="font-bold text-slate-200 block">{t.passSymbols}</span>
+                  <span className="text-[10px] text-slate-500">{t.passSymbolsDesc}</span>
                 </div>
               </label>
 
@@ -243,60 +242,60 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
         </div>
 
         {/* Informative educational hint */}
-        <div className="p-3.5 bg-indigo-500/5 border border-indigo-550/10 rounded-xl flex items-start gap-2 text-xs text-slate-400">
+        <div className={`p-3.5 bg-indigo-500/5 border border-indigo-550/10 rounded-xl flex items-start gap-2 text-xs text-slate-400 ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse text-left'}`}>
           <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            👨‍💻 <strong>توضيح للمطورين:</strong> هل تحتاج لحفظ كلمة المرور بشكل آمن في قواعد البيانات ومواقع الويب؟ ننصحك بعدم تخزين كلمات المرور كنصوص عادية، بل استخدم خيار <span className="text-indigo-400">تحويل التجزئة (Hash Convert)</span> في الجانب المقابل لنسخ بصمة الكلمة مشفرة وبدون رجعة قبل إدراجها بالداتابيز.
+            👨‍💻 <strong>{t.passDevHintTitle}</strong> {t.passDevHintText}
           </p>
         </div>
 
       </div>
 
       {/* Output Console & Entropy display (Col-5) */}
-      <div className="lg:col-span-5 flex flex-col">
+      <div className="lg:col-span-12 xl:col-span-5 flex flex-col">
         <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 md:p-6 shadow-xl flex-1 flex flex-col justify-between min-h-[400px]">
           
           <div className="space-y-5 flex-1">
             
-            <div className="flex justify-between items-center pb-2 border-b border-slate-900 text-xs">
-              <span className="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 animate-pulse">
+            <div className={`flex justify-between items-center pb-2 border-b border-slate-900 text-xs ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
+              <span className="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 animate-pulse font-sans">
                 <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
-                مواصفات التشفير المستنتجة
+                {t.passSpecsTitle}
               </span>
               
               {/* Trigger generator directly */}
               <button
                 type="button"
                 onClick={generatePassword}
-                className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-all"
+                className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-all cursor-pointer font-sans"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                توليد بديل
+                {t.passAltGen}
               </button>
             </div>
 
             {/* Generated pass container displaying */}
             <div className="space-y-2">
-              <div className="flex justify-between items-center">
-                <label className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">الرمز المولد حالياً:</label>
+              <div className={`flex justify-between items-center ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
+                <label className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">{t.passRawLabel}</label>
                 <button
                   onClick={() => setShowRawPassword(!showRawPassword)}
-                  className="text-[10px] text-gray-500 hover:text-slate-200 transition-colors"
+                  className="text-[10px] text-gray-500 hover:text-slate-200 transition-colors cursor-pointer"
                 >
-                  {showRawPassword ? 'إخفاء الحروف' : 'كشف الأحرف المخبأة'}
+                  {showRawPassword ? t.passHideChar : t.passShowChar}
                 </button>
               </div>
 
-              <div className="relative bg-slate-950 border border-slate-850 rounded-xl p-3.5 flex items-center justify-between min-h-[58px]">
+              <div className={`relative bg-slate-950 border border-slate-850 rounded-xl p-3.5 flex items-center justify-between min-h-[58px] ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
                 <span className="font-mono text-sm tracking-wide text-cyan-300 select-all font-bold break-all max-w-[80%]">
                   {showRawPassword ? password : '•'.repeat(length)}
                 </span>
                 
                 <button
                   onClick={() => handleCopy(password)}
-                  className="p-2 bg-slate-900 hover:bg-slate-850 rounded-lg text-slate-400 hover:text-cyan-400 border border-slate-850/80 transition-all ml-1 flex-shrink-0"
+                  className="p-2 bg-slate-900 hover:bg-slate-850 rounded-lg text-slate-400 hover:text-cyan-400 border border-slate-850/80 transition-all ml-1 flex-shrink-0 cursor-pointer"
                   type="button"
-                  title="نسخ كلمة المرور"
+                  title={t.passCopyBtn}
                 >
                   {copied && hashSelected === 'none' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 </button>
@@ -305,8 +304,8 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
 
             {/* Password strength meter and feedback */}
             <div className="space-y-2 bg-slate-950/80 p-3.5 rounded-xl border border-slate-900">
-              <div className="flex justify-between items-center text-xs">
-                <span className="text-slate-400">معيار المقاومة الإجمالية:</span>
+              <div className={`flex justify-between items-center text-xs ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
+                <span className="text-slate-400">{t.passStrengthLabel}</span>
                 <span className="text-slate-300 font-bold text-right text-[11px]">
                   {strengthText}
                 </span>
@@ -325,8 +324,8 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
                             ? 'bg-amber-500 shadow-sm shadow-amber-500/10'
                             : strengthScore <= 4
                               ? 'bg-emerald-500 shadow-sm shadow-emerald-500/10'
-                              : 'bg-cyan-450 shadow-sm shadow-cyan-450/25 animate-pulse'
-                        : 'bg-slate-900'
+                              : 'bg-cyan-455 shadow-sm shadow-cyan-455/25 animate-pulse'
+                        : 'bg-slate-905 bg-slate-900'
                     }`}
                   ></div>
                 ))}
@@ -335,45 +334,51 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
 
             {/* Developer Hashes box */}
             <div className="space-y-3 pt-3 border-t border-slate-900">
-              <label className="text-[10px] text-slate-500 uppercase font-bold tracking-wider block">
-                توليد سريع لبصمة الكود للمطورين (Hash Shortcuts):
+              <label className={`text-[10px] text-slate-500 uppercase font-bold tracking-wider block ${lang === 'ar' ? 'text-right' : 'text-left'}`}>
+                {t.passDeveloperHashes}
               </label>
 
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => handleHashConvert('sha')}
-                  className={`flex-1 py-1.5 text-[10px] font-bold rounded-lg border transition-all ${
+                  className={`flex-1 py-1.5 text-[10px] font-bold rounded-lg border transition-all cursor-pointer ${
                     hashSelected === 'sha'
                       ? 'bg-indigo-500/10 border-indigo-500 text-indigo-400'
                       : 'bg-slate-900 text-slate-500 border-slate-850 hover:border-slate-800'
                   }`}
                 >
-                  SHA-256 Hash
+                  {t.passConvertHashSha}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleHashConvert('md5')}
-                  className={`flex-1 py-1.5 text-[10px] font-bold rounded-lg border transition-all ${
+                  className={`flex-1 py-1.5 text-[10px] font-bold rounded-lg border transition-all cursor-pointer ${
                     hashSelected === 'md5'
                       ? 'bg-indigo-500/10 border-indigo-500 text-indigo-400'
                       : 'bg-slate-900 text-slate-500 border-slate-850 hover:border-slate-800'
                   }`}
                 >
-                  MD5 Digest
+                  {t.passConvertHashMd5}
                 </button>
               </div>
 
               {/* Show the hash result copy block */}
               {hashSelected !== 'none' && hashOutput && (
                 <div className="p-3 bg-slate-950 border border-slate-900 rounded-xl space-y-1.5 font-mono text-[11px] leading-relaxed relative animate-fadeIn">
-                  <div className="flex justify-between text-[10px] text-slate-500">
-                    <span>بصمة {hashSelected === 'sha' ? 'SHA-256' : 'MD5'} الناتجة عن الكلمة:</span>
+                  <div className={`flex justify-between text-[10px] text-slate-500 ${lang === 'ar' ? 'flex-row' : 'flex-row-reverse'}`}>
+                    <span>
+                      {lang === 'ar' 
+                        ? `بصمة ${hashSelected === 'sha' ? 'SHA-256' : 'MD5'} الناتجة عن الكلمة:`
+                        : `Generated ${hashSelected === 'sha' ? 'SHA-256' : 'MD5'} code byte:`}
+                    </span>
                     <button
                       onClick={() => handleCopy(hashOutput)}
-                      className="text-indigo-400 hover:text-indigo-300 font-semibold"
+                      className="text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
                     >
-                      {copied && hashSelected !== 'none' ? 'تم النسخ!' : 'نسخ الهاش'}
+                      {copied && hashSelected !== 'none' 
+                        ? (lang === 'ar' ? 'تم النسخ!' : 'Copied!') 
+                        : (lang === 'ar' ? 'نسخ الهاش' : 'Copy Hash')}
                     </button>
                   </div>
                   <p className="text-slate-300 select-all break-all pr-1 py-0.5">
@@ -387,7 +392,7 @@ export default function PasswordGenerator({ lang }: { lang: Language }) {
           </div>
 
           <div className="text-[10px] text-slate-600 text-center leading-normal pt-4 font-sans">
-             تمت جميع العمليات على جهاز المضيف بطريقة مؤمنة (Client-Side). لن يتسرب أي رمز مرئي إلى الشبكة الخارجية.
+             {t.passSandboxFooter}
           </div>
 
         </div>
