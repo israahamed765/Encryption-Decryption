@@ -1,6 +1,6 @@
 {
   "name": "Cryptographic Cipher & File Suite",
   "description": "An interactive, educational platform for client-side text and file encryption/decryption using modern (AES, DES) and classical (Caesar, Vigenere) algorithms, including visualizers and a password generator.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone", "geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

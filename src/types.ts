@@ -23,7 +23,7 @@ export interface AlgorithmInfo {
   speedEn: string;
 }
 
-export type AppTab = 'text' | 'file' | 'password' | 'education';
+export type AppTab = 'text' | 'file' | 'password' | 'education' | 'stego' | 'ghost';
 
 export interface FileData {
   fileName: string;
